@@ -262,3 +262,49 @@ Adding a mobile-friendly API
 This project successfully delivers a secure and functional healthcare management system. It demonstrates full CRUD capability, role-based access, data validation, an interactive dashboard, and safe handling of sensitive data.
 
 The application meets the assessment requirements for design, implementation, and professional practice. It also provides a strong foundation for future enhancements and advanced data analytics in healthcare environments.
+
+
+
+
+HOW TO Run THE APPLICATION ( instructions )
+1. Clone or download the repository
+git clone https://github.com/YOUR-USERNAME/patient-app.git
+cd patient-app
+
+
+Or download as ZIP and extract.
+
+2. Create a virtual environment
+python -m venv venv
+
+3. Activate the virtual environment
+Windows (PowerShell)
+.\venv\Scripts\Activate.ps1
+
+
+If you see a permission error:
+
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+
+Mac / Linux
+source venv/bin/activate
+
+4. Install dependencies
+pip install -r requirements.txt
+
+5. Start the application
+python run.py
+
+
+App runs at:
+
+http://127.0.0.1:5000
+
+
+Login page opens automatically.
+
+6. Default user information
+
+First registered user = Admin
+
+All later users = Staff
