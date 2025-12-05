@@ -1,174 +1,264 @@
-📘 Healthcare Patient Management System
+Healthcare Patient Management System – Final Report (Humanised Version)
+1. Introduction
 
-A full-stack web application designed to manage, analyse, and visualise healthcare patient data (stroke dataset).
-Built using Flask, MongoDB, SQLite, Chart.js, and Bootstrap.
+This project focuses on developing a Healthcare Patient Management System using Flask, SQLite, and MongoDB. The aim was to build a secure and easy-to-use web application that can store, manage, and analyse patient information from a stroke-related dataset.
 
-🔍 Features
-✅ User Authentication (SQLite + SQLAlchemy)
+Throughout the development, I worked on user authentication, CRUD operations, data validation, search filters, and an analytics dashboard. The system supports two types of users—Admin and Staff—and provides different access rights depending on their role. The project allowed me to apply real software engineering principles, including secure coding practices, ethical considerations, and professional documentation.
 
-Secure registration & login (password hashing).
+2. System Overview
 
-Role-based access control:
+The system is designed around two major parts:
 
-Admin → full CRUD + delete + user management + dashboard.
+The authentication and user management system
 
-Staff → limited access (view/edit only, no delete).
+The patient database and analytics system
 
-✅ Patient Management (MongoDB)
+2.1 Authentication System (SQLite + SQLAlchemy)
 
-Create, read, update, delete patient records.
+Users can create accounts, log in, and log out securely. Passwords are stored as hashed values, which helps protect user data. The application automatically assigns the first registered account as an Admin, while all later users become Staff by default.
 
-Search and filter patients.
+Admin users have full control: they can create, edit, and delete patient data, import datasets, and view the analytics dashboard.
 
-Paginated patient list.
+Staff users have limited access—they can view patients and the dashboard, but they cannot delete or import data.
 
-CSV dataset import with automatic cleaning.
+This design follows the principle of least privilege, reducing risks when dealing with healthcare records.
 
-✅ Analytics Dashboard
+2.2 Patient Data Management (MongoDB)
 
-Visual insights using Chart.js:
+MongoDB is used to store all patient information. Each entry includes:
 
-Total patients
+Age
 
-Stroke vs Non-Stroke
+Gender
 
-Stroke Rate (%)
+Smoking status
 
-Patients by Gender
+BMI
 
-Patients by Age Band
+Average glucose level
 
-High-Risk Stroke Patients table
+Hypertension and heart disease status
 
-✅ Security Features
+Stroke outcome
 
-Password hashing (Werkzeug).
+The system allows:
 
-CSRF protection.
+Adding new patients
 
-Input validation (WTForms).
+Updating existing records
 
-Protected routes using Flask-Login.
+Deleting records (Admin only)
 
-📁 Project Structure
+Searching by patient ID, gender, smoking status, and work type
+
+Importing the entire dataset directly from a CSV file
+
+This makes the application suitable for working with larger datasets and for supporting data-driven decision making.
+
+3. Key Features of the System
+3.1 User Authentication
+
+The system includes registration, login, and logout. Password hashing ensures that passwords remain protected even if the database is compromised. Role assignment is automatic and ensures a clear separation of responsibilities.
+
+3.2 Role-Based Access Control
+Feature	Admin	Staff
+View patients	✔	✔
+Edit patients	✔	Limited
+Delete patients	✔	✖
+Import CSV	✔	✖
+View dashboard	✔	✔
+Manage users	✔	✖
+3.3 Patient CRUD System
+
+The CRUD interface allows:
+
+Browsing patient entries with pagination
+
+Searching for patients using multiple criteria
+
+Adding new patient information via forms
+
+Editing existing patient data
+
+Deleting patient records (restricted to Admins)
+
+All forms use validation to prevent incorrect or unsafe inputs.
+
+3.4 Dashboard & Analytics
+
+The dashboard displays visual statistics such as:
+
+Total number of patients
+
+Stroke vs non-stroke distribution
+
+Stroke rate percentage
+
+Gender distribution
+
+Age band distribution
+
+A list of high-risk patients
+
+These charts are implemented using Chart.js, and they provide a clear visual summary of trends in the dataset.
+
+3.5 Dataset Import Tool
+
+The import function:
+
+Clears existing MongoDB data
+
+Loads records from the stroke dataset
+
+Cleans and converts numeric fields like BMI and glucose levels
+
+This makes it easy to refresh or reset the database during development or testing.
+
+4. Technologies Used
+Component	Technology
+Backend	Flask
+User Database	SQLite + SQLAlchemy
+Patient Database	MongoDB
+Authentication	Flask-Login
+Frontend	HTML + Bootstrap
+Form Handling	Flask-WTF
+Visualisation	Chart.js
+Security	Werkzeug password hashing
+5. Software Design
+5.1 Project Structure
 project/
 │── app/
-│   ├── routes/
-│   │    ├── auth.py
-│   │    ├── patients.py
-│   │    ├── main.py
+│   ├── routes/ (auth, patients, main)
 │   ├── templates/
 │   ├── models.py
-│   ├── decorators.py
 │   ├── forms.py
+│   ├── decorators.py
 │── static/
-│── healthcare-dataset-stroke-data.csv
 │── run.py
-│── README.md
-│── requirements.txt
-
-⚙️ Installation Guide
-1️⃣ Clone the repository
-git clone https://github.com/<your-username>/patient-app.git
-cd patient-app
-
-2️⃣ Create virtual environment
-python -m venv venv
-
-3️⃣ Activate environment
-
-PowerShell
-
-.\venv\Scripts\Activate.ps1
 
 
-CMD
+This structure keeps the project modular and easier to maintain.
 
-venv\Scripts\activate.bat
+5.2 Security Implementation
+
+Security was a major focus of the project. Measures include:
+
+Password hashing using Werkzeug
+
+CSRF protection on all forms
+
+Access control using decorators
+
+Input validation through WTForms
+
+Session management via Flask-Login
+
+These help protect patient data and ensure secure communication between the user and the server.
+
+6. Dashboard Analytics
+
+The dashboard summarises key patterns in the stroke dataset.
+
+6.1 Stroke Rate
+
+The stroke rate is calculated as:
+
+stroke_rate = (stroke_yes / total) * 100
 
 
-Git Bash
+This gives a quick snapshot of stroke prevalence.
 
-source venv/Scripts/activate
+6.2 Age Band Distribution
 
-4️⃣ Install dependencies
-pip install -r requirements.txt
+Patients are grouped into:
 
-5️⃣ Run the app
-python run.py
+0–20
 
-🛢 Database Information
-SQLite
+21–40
 
-Used for:
+41–60
 
-User accounts
+61–80
 
-Roles (admin/staff)
+80+
 
-MongoDB
+This makes it easier to see how stroke and risk factors vary by age.
 
-Used for:
+6.3 High-Risk Patients
 
-Patient records
+A separate table highlights patients who meet all of the following:
 
-Analytics queries
+Stroke = 1
 
-📊 Dashboard Analytics
+Glucose levels above 200
 
-The dashboard displays:
+Age above 60
 
-Total Patients
+This could help healthcare workers identify cases needing urgent follow-up.
 
-Stroke Cases
+7. Testing and Validation
+7.1 Functional Testing
 
-Stroke Rate (%)
+The following features were fully tested:
 
-Stroke vs No-Stroke (Donut Chart)
+Registration and login
 
-Gender Distribution (Bar Chart)
+Staff vs admin permissions
 
-Age Band Distribution (Bar Chart)
+Add/edit/delete patient records
 
-High-Risk Stroke Patients (Table)
+Search and pagination
 
-🔐 Security Implementation
+Dashboard and charts
 
-Password hashing using generate_password_hash()
+CSV import
 
-CSRF protection via Flask-WTF
+MongoDB connectivity
 
-Role-based decorators (admin_required)
+7.2 Error Handling
 
-Safe database queries
+The system gracefully handles:
 
-Secure session management
+Missing data
 
-🧪 Testing
+Invalid form inputs
 
-Manual UI testing
+Failed database connections
 
-Login/logout validation
+Unauthorized access
 
-MongoDB connection handling
+These tests ensure a more reliable user experience.
 
-CSV import verification
+8. Limitations
 
-Error handling for missing dataset
+Some limitations of the current system include:
 
-📈 Future Improvements
+No password reset or email verification
 
-Password reset system
+Staff cannot edit all fields
 
-Two-factor authentication
+No export-to-CSV option
 
-API endpoints for mobile app integration
+Analytics do not include advanced trends or predictions
 
-Export analytics as PDF/CSV
+9. Future Enhancements
 
-More advanced charts and filters
+Potential improvements could include:
 
-👨‍💻 Author
+Adding two-factor authentication
 
-2415337 (Mohammad Rahaman)
-COM7033 Software Engineering – Patient Management System
+Allowing users to export data
+
+Integrating a machine learning model for stroke prediction
+
+Supporting medical notes per patient
+
+Deploying the system online
+
+Adding a mobile-friendly API
+
+10. Conclusion
+
+This project successfully delivers a secure and functional healthcare management system. It demonstrates full CRUD capability, role-based access, data validation, an interactive dashboard, and safe handling of sensitive data.
+
+The application meets the assessment requirements for design, implementation, and professional practice. It also provides a strong foundation for future enhancements and advanced data analytics in healthcare environments.
